@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者ログイン | NAGANO CLEAN MAP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <p class="eyebrow">NAGANO CLEAN MAP</p>
+            <h1>管理者ページ</h1>
+        </div>
+    </header>
+
+    <main style="max-width:500px; margin:40px auto; padding:20px;">
+        <section class="form-card">
+            <h2>管理者ログイン</h2>
+            <p>管理者アカウントでログインしてください。</p>
+
+            <form id="loginForm">
+                <label for="email">メールアドレス</label>
+                <input
+                    id="email"
+                    type="email"
+                    required
+                    style="width:100%; padding:12px;"
+                >
+
+                <label for="password">パスワード</label>
+                <input
+                    id="password"
+                    type="password"
+                    required
+                    style="width:100%; padding:12px;"
+                >
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    style="margin-top:20px;"
+                >
+                    ログイン
+                </button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
