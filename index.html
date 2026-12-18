@@ -26,7 +26,6 @@
 
     <main class="layout">
 
-        <!-- 地図エリア -->
         <section class="map-section">
             <div class="section-heading">
                 <div>
@@ -34,11 +33,7 @@
                     <p>地図をクリックすると、ゴミの場所を投稿できます。</p>
                 </div>
 
-                <button
-                    id="locateBtn"
-                    class="secondary-button"
-                    type="button"
-                >
+                <button id="locateBtn" class="secondary-button" type="button">
                     現在地を表示
                 </button>
             </div>
@@ -48,8 +43,7 @@
             <div class="legend">
                 <span><i class="dot can"></i>空き缶</span>
                 <span><i class="dot bottle"></i>ペットボトル</span>
-                <span><i class="dot plastic"></i>紙・プラスチック</span>
-                <span><i class="dot other"></i>その他</span>
+                <span><i class="dot other"></i>その他のゴミ</span>
             </div>
 
             <p class="notice">
@@ -58,10 +52,8 @@
             </p>
         </section>
 
-        <!-- サイドパネル -->
         <aside class="side-panel">
 
-            <!-- 投稿件数 -->
             <section class="stats">
                 <h2>投稿件数</h2>
 
@@ -73,7 +65,6 @@
                 <p>現在公開されている投稿件数</p>
             </section>
 
-            <!-- 投稿フォーム -->
             <section class="form-card">
                 <h2>ゴミを投稿する</h2>
 
@@ -83,14 +74,24 @@
 
                 <form id="reportForm">
 
-                    <label for="category">ゴミの種類</label>
+                    <label>ゴミの種類（複数選択可）</label>
 
-                    <select id="category" required>
-                        <option value="can">空き缶</option>
-                        <option value="bottle">ペットボトル</option>
-                        <option value="plastic">紙・プラスチック</option>
-                        <option value="other">その他</option>
-                    </select>
+                    <div class="category-options">
+                        <label>
+                            <input type="checkbox" name="category" value="can">
+                            空き缶
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="category" value="bottle">
+                            ペットボトル
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="category" value="other">
+                            その他のゴミ
+                        </label>
+                    </div>
 
                     <label for="description">説明（任意）</label>
 
@@ -106,16 +107,11 @@
                 </form>
             </section>
 
-            <!-- 最近の投稿 -->
             <section class="reports-card">
                 <div class="reports-title">
                     <h2>最近の投稿</h2>
 
-                    <button
-                        id="clearBtn"
-                        class="text-button"
-                        type="button"
-                    >
+                    <button id="clearBtn" class="text-button" type="button">
                         データ削除について
                     </button>
                 </div>
@@ -132,17 +128,13 @@
         NAGANO CLEAN MAP ・ みんなでつくる、きれいな長野。
     </footer>
 
-    <!-- Leaflet -->
     <script
         src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin=""
     ></script>
 
-    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- アプリ本体 -->
     <script src="app.js"></script>
 
 </body>
